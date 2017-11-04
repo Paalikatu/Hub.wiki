@@ -17,7 +17,7 @@ Install RASPBIAN on a usb flash drive.
 4. sudo fdisk /dev/sda.
 5. Press p then enter, take note of what block sda2 starts with, mine was 133120.
 6. Press d then enter.
-7. Press 2  than enter, this will delete the second partition.
+7. Press 2 then enter, this will delete the second partition.
 8. Press n then enter, this will create the new partition process.
 9. Press p for primary partiton, than enter.
 10. Press 2, then enter.
@@ -28,7 +28,7 @@ Install RASPBIAN on a usb flash drive.
 15. After the system reboots, open the terminal and type sudo resize2fs /dev/sda2 and press enter.
 16. After the resizing process run df -h to make sure it has resized.
 17. Run sudo blkid, locate /dev/sda2 and look for the uuid=with random numbers.
-18. Copy the uuid= with random numbers. sudo blkid | grep "sda2" | tee -a /etc/fstab
+18. Copy the uuid= with random numbers.   sudo blkid | grep "sda2" | sudo tee -a /etc/fstab
 19. sudo nano /etc/fstab.
 20. Replace /dev/sda2 with the uuid you copied, and remove the " " if there are any.
 The line should look like this, UUID= AND WHAT EVER THE NUMBERS ARE the numbers are unique to the device, save the file.
